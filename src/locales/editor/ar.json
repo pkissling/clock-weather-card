@@ -5,7 +5,7 @@
     "forecast_list": "قائمة التوقعات"
   },
   "groups": {
-    "appearance": "الأيقونات ودرجات الحرارة",
+    "appearance": "المظهر",
     "region": "المنطقة والوقت"
   },
   "more_options": "مزيد من الخيارات",
@@ -32,6 +32,7 @@
     "forecast_type": "التوقعات",
     "count": "عدد العناصر",
     "round_temperatures": "تقريب درجات الحرارة",
+    "weather_animation": "تحريك الطقس",
     "hide_sunrise_sunset": "إخفاء الشروق والغروب",
     "attribute": "السمة",
     "attribute_icon": "أيقونة السمة",

@@ -5,7 +5,7 @@
     "forecast_list": "รายการพยากรณ์"
   },
   "groups": {
-    "appearance": "ไอคอนและอุณหภูมิ",
+    "appearance": "ลักษณะที่ปรากฏ",
     "region": "ภูมิภาคและเวลา"
   },
   "more_options": "ตัวเลือกเพิ่มเติม",
@@ -32,6 +32,7 @@
     "forecast_type": "พยากรณ์",
     "count": "จำนวนรายการ",
     "round_temperatures": "ปัดเศษอุณหภูมิ",
+    "weather_animation": "แอนิเมชันสภาพอากาศ",
     "hide_sunrise_sunset": "ซ่อนเวลาพระอาทิตย์ขึ้นและตก",
     "attribute": "แอตทริบิวต์",
     "attribute_icon": "ไอคอนแอตทริบิวต์",

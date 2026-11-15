@@ -5,7 +5,7 @@
     "forecast_list": "Prognoseliste"
   },
   "groups": {
-    "appearance": "Ikoner og temperaturer",
+    "appearance": "Utseende",
     "region": "Region og tid"
   },
   "more_options": "Flere alternativer",
@@ -32,6 +32,7 @@
     "forecast_type": "Prognose",
     "count": "Antall oppføringer",
     "round_temperatures": "Avrund temperaturer",
+    "weather_animation": "Væranimasjon",
     "hide_sunrise_sunset": "Skjul soloppgang og solnedgang",
     "attribute": "Attributt",
     "attribute_icon": "Attributtikon",
