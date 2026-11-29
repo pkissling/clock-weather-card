@@ -1,5 +1,25 @@
 # Changelog
 
+## [3.2.0](https://github.com/pkissling/clock-weather-card/compare/v3.1.0...v3.2.0) (2026-11-29)
+
+
+### Features
+
+* animate the current weather on the card with weather_animation ([#917](https://github.com/pkissling/clock-weather-card/issues/917)) ([c128f37](https://github.com/pkissling/clock-weather-card/commit/c128f3716b2cdb7c3efe592281ae3ae9bc9b78ac))
+* **editor:** reorganize the config editor and set sizes with sliders ([48505b3](https://github.com/pkissling/clock-weather-card/commit/48505b3395285b06f043841e349e05f1371dfe87))
+
+
+### Bug Fixes
+
+* **deps:** update minor-dependencies ([#920](https://github.com/pkissling/clock-weather-card/issues/920)) ([8de1ab5](https://github.com/pkissling/clock-weather-card/commit/8de1ab5cd3e632927a85efac5c7f984512f74aa6))
+* **error:** show the config error message outside edit mode ([f3e9a47](https://github.com/pkissling/clock-weather-card/commit/f3e9a47cacdcb8d6bb86dc82df18170023fe0116)), closes [#923](https://github.com/pkissling/clock-weather-card/issues/923)
+* **forecast-list:** label today's daily row with its weekday instead of "Today" ([#922](https://github.com/pkissling/clock-weather-card/issues/922)) ([dc67094](https://github.com/pkissling/clock-weather-card/commit/dc67094e6ee550c99245af775fca4e620016afa6))
+* **forecast-strip:** make the attribute row easier to read ([29f5473](https://github.com/pkissling/clock-weather-card/commit/29f5473e2df17de605a1b2eac90976204a7795cf))
+* **i18n:** translate the windy-exceptional weather state ([c5bcb32](https://github.com/pkissling/clock-weather-card/commit/c5bcb3215a09618dc444720a86043a9dc4c0a1bb))
+* **icons:** show raindrops for rainy and pouring forecasts ([e52a59a](https://github.com/pkissling/clock-weather-card/commit/e52a59a4d8b4bbedc9da7f469250e66f7af7fbe2)), closes [#914](https://github.com/pkissling/clock-weather-card/issues/914)
+* **icons:** show thunderstorms without a sun or moon ([f48963b](https://github.com/pkissling/clock-weather-card/commit/f48963b5617ac2f7db771282e44ea743c3901a50))
+* **pl:** improve Polish weather labels ([19c0b9b](https://github.com/pkissling/clock-weather-card/commit/19c0b9b476e4703b39b27cc3db3b2e12c060ff49))
+
 ## [3.1.0](https://github.com/pkissling/clock-weather-card/compare/v3.0.1...v3.1.0) (2026-11-01)
 
 
