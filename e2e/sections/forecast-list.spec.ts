@@ -69,7 +69,7 @@ test.describe('forecast_list section', () => {
       .toHaveText('19°C')
   })
 
-  test('labels every row, today included, with its weekday abbreviation', async ({ setupCard, clockWeatherCard }) => {
+  test('labels every row with its weekday abbreviation', async ({ setupCard, clockWeatherCard }) => {
     await setupCard({
       weather: { forecast_daily: DAILY },
     })
