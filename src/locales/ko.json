@@ -14,6 +14,7 @@
     "sunny": "맑음",
     "windy": "바람",
     "windy-variant": "매우 강한 바람",
+    "windy-exceptional": "극심한 바람",
     "exceptional": "예외"
   },
   "misc": {

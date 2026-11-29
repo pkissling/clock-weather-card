@@ -14,6 +14,7 @@
     "sunny": "Sol",
     "windy": "Vindfullt",
     "windy-variant": "Sterk vind",
+    "windy-exceptional": "Ekstrem vind",
     "exceptional": "Storm"
   },
   "misc": {
