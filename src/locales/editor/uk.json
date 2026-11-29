@@ -5,7 +5,7 @@
     "forecast_list": "Список прогнозу"
   },
   "groups": {
-    "appearance": "Значки й температура",
+    "appearance": "Вигляд",
     "region": "Регіон і час"
   },
   "more_options": "Додаткові параметри",
@@ -32,6 +32,7 @@
     "forecast_type": "Прогноз",
     "count": "Кількість записів",
     "round_temperatures": "Округлювати температуру",
+    "weather_animation": "Анімація погоди",
     "hide_sunrise_sunset": "Приховати схід і захід сонця",
     "attribute": "Атрибут",
     "attribute_icon": "Значок атрибута",

@@ -5,7 +5,7 @@
     "forecast_list": "Daftar prakiraan"
   },
   "groups": {
-    "appearance": "Ikon & suhu",
+    "appearance": "Tampilan",
     "region": "Wilayah & waktu"
   },
   "more_options": "Opsi lainnya",
@@ -32,6 +32,7 @@
     "forecast_type": "Prakiraan",
     "count": "Jumlah entri",
     "round_temperatures": "Bulatkan suhu",
+    "weather_animation": "Animasi cuaca",
     "hide_sunrise_sunset": "Sembunyikan matahari terbit dan terbenam",
     "attribute": "Atribut",
     "attribute_icon": "Ikon atribut",

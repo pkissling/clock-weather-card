@@ -5,7 +5,7 @@
     "forecast_list": "Előrejelzés lista"
   },
   "groups": {
-    "appearance": "Ikonok és hőmérsékletek",
+    "appearance": "Megjelenés",
     "region": "Régió és idő"
   },
   "more_options": "További beállítások",
@@ -32,6 +32,7 @@
     "forecast_type": "Előrejelzés",
     "count": "Elemek száma",
     "round_temperatures": "Hőmérsékletek kerekítése",
+    "weather_animation": "Időjárás-animáció",
     "hide_sunrise_sunset": "Napkelte és napnyugta elrejtése",
     "attribute": "Attribútum",
     "attribute_icon": "Attribútum ikon",

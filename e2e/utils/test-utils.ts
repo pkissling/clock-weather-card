@@ -149,6 +149,9 @@ const defaultForecastHourly = (now: Date): WeatherForecast[] =>
     }),
   )
 
+// The default forecasts start now, so their first entry ("Now" column, today's row) matches the current weather.
+const startingWith = <T>(forecast: T[], current: Partial<T>): T[] => forecast.map((entry, i) => i ? entry : { ...entry, ...current })
+
 const mockWeatherData = (weather: MockWeather | undefined, date: Date): Record<string, unknown> => ({
   condition: weather?.state ?? 'sunny',
   temperature: weather?.temperature ?? 21,
@@ -156,8 +159,11 @@ const mockWeatherData = (weather: MockWeather | undefined, date: Date): Record<s
   humidity: weather?.humidity ?? 50,
   dew_point: weather?.dew_point ?? null,
   extra_attributes: weather?.extra_attributes ?? {},
-  forecast_daily: weather?.forecast_daily ?? defaultForecastDaily(date),
-  forecast_hourly: weather?.forecast_hourly ?? defaultForecastHourly(date),
+  forecast_daily: weather?.forecast_daily ?? startingWith(defaultForecastDaily(date), { condition: weather?.state ?? 'sunny' }),
+  forecast_hourly: weather?.forecast_hourly ?? startingWith(defaultForecastHourly(date), {
+    condition: weather?.state ?? 'sunny',
+    ...(weather?.temperature !== undefined && { temperature: weather.temperature }),
+  }),
   forecast_twice_daily: weather?.forecast_twice_daily ?? [],
   supported_features: (weather?.supportedFeatures ?? DEFAULT_SUPPORTED_FEATURES)
     .reduce((acc, f) => acc | f, 0),

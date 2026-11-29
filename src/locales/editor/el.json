@@ -5,7 +5,7 @@
     "forecast_list": "Λίστα πρόγνωσης"
   },
   "groups": {
-    "appearance": "Εικονίδια και θερμοκρασίες",
+    "appearance": "Εμφάνιση",
     "region": "Περιοχή και ώρα"
   },
   "more_options": "Περισσότερες επιλογές",
@@ -32,6 +32,7 @@
     "forecast_type": "Πρόγνωση",
     "count": "Αριθμός εγγραφών",
     "round_temperatures": "Στρογγυλοποίηση θερμοκρασιών",
+    "weather_animation": "Κινούμενος καιρός",
     "hide_sunrise_sunset": "Απόκρυψη ανατολής και δύσης ηλίου",
     "attribute": "Χαρακτηριστικό",
     "attribute_icon": "Εικονίδιο χαρακτηριστικού",

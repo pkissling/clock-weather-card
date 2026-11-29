@@ -271,7 +271,7 @@ test.describe('GUI editor', () => {
     await setupCard()
     const editor = await openEditor(page)
 
-    await expandPanel(editor, 'Icons & temperatures')
+    await expandPanel(editor, 'Appearance')
     await editor.getByRole('radio', { name: 'Fill' })
       .click()
 
@@ -327,7 +327,7 @@ test.describe('GUI editor', () => {
     await setupCard({ unitSystem: 'us_customary' })
     const editor = await openEditor(page)
 
-    await expandPanel(editor, 'Icons & temperatures')
+    await expandPanel(editor, 'Appearance')
 
     await expect(editor.getByRole('radio', { name: 'Fahrenheit' }))
       .toBeChecked()
@@ -352,7 +352,7 @@ test.describe('GUI editor', () => {
     await setupCard({ entities: { 'sensor.e2e_outdoor_temperature': { state: '18', attributes: { unit_of_measurement: '°C', device_class: 'temperature', friendly_name: 'Outdoor temperature' } } } })
     const editor = await openEditor(page)
 
-    await expandPanel(editor, 'Icons & temperatures')
+    await expandPanel(editor, 'Appearance')
     await editor.getByText('Select an entity')
       .click()
     await editor.getByText('Outdoor temperature', { exact: true })

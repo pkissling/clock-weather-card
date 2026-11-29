@@ -5,7 +5,7 @@
     "forecast_list": "Vorhersageliste"
   },
   "groups": {
-    "appearance": "Symbole & Temperaturen",
+    "appearance": "Darstellung",
     "region": "Region & Zeit"
   },
   "more_options": "Weitere Optionen",
@@ -32,6 +32,7 @@
     "forecast_type": "Vorhersage",
     "count": "Anzahl Einträge",
     "round_temperatures": "Temperaturen runden",
+    "weather_animation": "Wetteranimation",
     "hide_sunrise_sunset": "Sonnenauf- und -untergang ausblenden",
     "attribute": "Attribut",
     "attribute_icon": "Attributsymbol",

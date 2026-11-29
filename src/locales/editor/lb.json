@@ -5,7 +5,7 @@
     "forecast_list": "Previsiounslëscht"
   },
   "groups": {
-    "appearance": "Symboler & Temperaturen",
+    "appearance": "Ausgesinn",
     "region": "Regioun & Zäit"
   },
   "more_options": "Méi Optiounen",
@@ -32,6 +32,7 @@
     "forecast_type": "Previsioun",
     "count": "Unzuel vun Entréeën",
     "round_temperatures": "Temperaturen ronnen",
+    "weather_animation": "Wieder-Animatioun",
     "hide_sunrise_sunset": "Sonnenopgang an -ënnergang verstoppen",
     "attribute": "Attribut",
     "attribute_icon": "Attribut-Icon",

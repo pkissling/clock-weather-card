@@ -55,18 +55,19 @@ type: custom:clock-weather-card
 entity: weather.home
 ```
 
-The animation at the top of this page shows this configuration with `fill` icons and a lighter precipitation color for its green theme:
+The animation at the top of this page shows this configuration with `fill` icons, the weather animation and a lighter precipitation color for its green theme:
 
 <!-- preview: hero
 theme: { repo: basnijholt/lovelace-ios-themes, version: v3.0.3, name: ios-dark-mode-dark-green }
 dark: true
-weather: { state: sunny, temperature: 16 }
+weather: { state: rainy, temperature: 16 }
 animated: true
 -->
 ```yaml
 type: custom:clock-weather-card
 entity: weather.home
 weather_icon_type: fill
+weather_animation: true
 sections:
   forecast_strip:
     attribute_color: "#BBDEFB"
@@ -355,6 +356,29 @@ sections:
     hide: true
 ```
 
+#### Snowy day
+
+`weather_animation` animates the current weather behind the card, here snow drifting down.
+
+<img src="docs/previews/example-weather-animation.gif" alt="Snow drifting down behind the card" width="500">
+
+*[Catppuccin Mocha](https://github.com/catppuccin/home-assistant/tree/v2.1.3)*
+
+<!-- preview: example-weather-animation
+theme: { repo: catppuccin/home-assistant, version: v2.1.3, name: Catppuccin Mocha }
+dark: true
+weather: { state: snowy, temperature: -2 }
+animated: true
+-->
+```yaml
+type: custom:clock-weather-card
+entity: weather.home
+weather_animation: true
+sections:
+  forecast_list:
+    hide: true
+```
+
 ### Card Options
 
 | Name | Type | Required | Default | Description |
@@ -367,6 +391,7 @@ sections:
 | `locale` | string | no | Home Assistant language | Language tag (e.g. `en-GB`, `de`, `pt-BR`) used for date/time formatting and translated text. When unset, falls back to the language configured in Home Assistant. Numbers follow the number format of your Home Assistant profile; its "Auto" setting uses this locale. |
 | `temperature_unit` | `celsius` \| `fahrenheit` | no | Home Assistant unit system | Unit all temperatures are shown in (header, forecast strip, forecast list). Values from the weather entity and from `entity` segments with a `°C`/`°F` unit are converted. When unset, falls back to the temperature unit of the Home Assistant unit system. |
 | `round_temperatures` | boolean | no | `true` | When `true`, temperatures are rounded to the nearest integer in every section. Set to `false` to show fractional values (if the weather provider has fractionals). Each section can override it with its own `round_temperatures`. |
+| `weather_animation` | boolean | no | `false` | When `true`, a physics animation of the current weather of `entity` plays behind the card's content: soft sun rays shining in from beyond the top left corner (`sunny` and `partlycloudy`, by day) or twinkling stars (at night), drifting clouds (`partlycloudy`, `cloudy`), fog banks (`fog`), rain that splashes off the card's bottom edge (`rainy`, heavier when `pouring`), lightning strikes (`lightning`, with rain for `lightning-rainy`), bouncing hailstones (`hail`), drifting snow (`snowy`, mixed with rain for `snowy-rainy`) and gusts (`windy`, `windy-variant`, `windy-exceptional`). `exceptional` has no animation. The entity's `wind_speed` slants the rain and pushes snow, clouds and gusts. Drawn on a canvas in the theme's text color; hidden when the device asks for reduced motion. |
 | `tap_action` | object | no | `more-info` | [Action](https://www.home-assistant.io/dashboards/actions/) to run when the card is tapped, e.g. `navigate`, `url`, `more-info` (of `entity`) or `perform-action`. Set `action: none` to make the card not clickable. |
 | `additional_sensors` | object | no | - | Sensors that replace values of the weather entity. See [Additional Sensors Options](#additional-sensors-options). |
 | `sections` | object | no | - | Per-section configuration. See [Sections Options](#sections-options). |
