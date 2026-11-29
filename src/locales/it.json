@@ -14,6 +14,7 @@
     "sunny": "Soleggiato",
     "windy": "Vento",
     "windy-variant": "Vento forte",
+    "windy-exceptional": "Vento estremo",
     "exceptional": "Tempesta"
   },
   "misc": {

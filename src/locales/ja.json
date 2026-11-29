@@ -14,6 +14,7 @@
     "sunny": "晴れ",
     "windy": "強風",
     "windy-variant": "強風と曇り",
+    "windy-exceptional": "暴風",
     "exceptional": "異常気象"
   },
   "misc": {
