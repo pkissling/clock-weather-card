@@ -811,7 +811,7 @@ __metadata:
     eslint-plugin-lit: "npm:^2.3.1"
     eslint-plugin-simple-import-sort: "npm:^14.0.0"
     eslint-plugin-wc: "npm:^3.1.0"
-    home-assistant-js-websocket: "npm:^9.7.1"
+    home-assistant-js-websocket: "npm:^9.9.0"
     jsdom: "npm:^31.0.0"
     lit: "npm:^3.3.3"
     luxon: "npm:^3.7.2"
@@ -1233,7 +1233,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"home-assistant-js-websocket@npm:^9.6.0, home-assistant-js-websocket@npm:^9.7.1":
+"home-assistant-js-websocket@npm:^9.6.0, home-assistant-js-websocket@npm:^9.9.0":
   version: 9.9.0
   resolution: "home-assistant-js-websocket@npm:9.9.0"
   checksum: 10c0/787b5d6e44d4a45777f759b8e43be0952f07a825513f6d0e8f564fbf017bb436c38a2f0108a00e4fcb6ea4520184c80ab7b4181a464e7d347e26e5f914538220
