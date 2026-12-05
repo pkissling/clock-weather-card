@@ -3,7 +3,7 @@ import '@/components/clock-weather-card-error'
 
 import { consume } from '@lit/context'
 import type { HomeAssistant } from 'custom-card-helpers'
-import type { HassEntity } from 'home-assistant-js-websocket/dist/types.js'
+import type { HassEntityState } from 'home-assistant-js-websocket/dist/types.js'
 import type { PropertyValues, TemplateResult } from 'lit'
 import { html } from 'lit'
 import { property, state } from 'lit/decorators.js'
@@ -40,7 +40,7 @@ abstract class AbstractForecastSection extends AbstractClockWeatherCardComponent
 
   private unsubscribe: (() => void) | null = null
   private subscribedKey: string | null = null
-  private failedEntityState: HassEntity | null = null
+  private failedEntityState: HassEntityState | null = null
 
   protected abstract resolveForecastType(): SectionForecastType
   protected abstract resolveEntityId(): string

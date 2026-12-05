@@ -1,5 +1,5 @@
 import { type ActionConfig, type HomeAssistant, type LovelaceCardConfig } from 'custom-card-helpers'
-import { type HassEntity } from 'home-assistant-js-websocket/dist/types.js'
+import { type HassEntityState } from 'home-assistant-js-websocket/dist/types.js'
 
 declare global {
 
@@ -252,7 +252,7 @@ export interface WeatherForecastEvent {
 
 export type RenderTemplateEvent = { result: unknown } | { error: string }
 
-export interface SunEntity extends HassEntity {
+export interface SunEntity extends HassEntityState {
   state: 'above_horizon' | 'below_horizon'
   attributes: {
     next_rising?: string
