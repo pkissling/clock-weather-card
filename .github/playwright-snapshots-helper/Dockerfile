@@ -1,5 +1,5 @@
 # Digest-pinned: the tag is mutable, and a republished image renders fonts differently and breaks snapshots.
-FROM mcr.microsoft.com/playwright:v1.65.1-jammy@sha256:b0ee5ce5e14ac42c394c0564a0a30adbda052153c611561bb2d31263593d6dd8
+FROM mcr.microsoft.com/playwright:v1.65.2-jammy@sha256:8f1abdf2c107803994031a9e15192ff02442ac4a37897712e8e88b7e35a4d6c3
 
 # The host's docker binary can't be mounted in from macOS (Mach-O), so ship a Linux CLI.
 COPY --from=docker:29-cli /usr/local/bin/docker /usr/local/bin/docker
