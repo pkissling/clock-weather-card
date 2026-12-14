@@ -306,7 +306,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@playwright/test@npm:^1.64.0":
+"@playwright/test@npm:1.65.2":
   version: 1.65.2
   resolution: "@playwright/test@npm:1.65.2"
   dependencies:
@@ -801,7 +801,7 @@ __metadata:
     "@lit/context": "npm:^1.1.6"
     "@meteocons/svg": "npm:3.0.0-next.10"
     "@meteocons/svg-static": "npm:3.0.0-next.10"
-    "@playwright/test": "npm:^1.64.0"
+    "@playwright/test": "npm:1.65.2"
     "@types/luxon": "npm:^3.7.6"
     "@types/node": "npm:^26.6.4"
     "@typescript-eslint/eslint-plugin": "npm:^8.71.1"
