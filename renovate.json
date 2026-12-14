@@ -16,6 +16,11 @@
       "groupName": "playwright"
     },
     {
+      "description": "@playwright/test is pinned to the image version; wait for both so neither lands alone before the other is published",
+      "matchPackageNames": ["mcr.microsoft.com/playwright", "@playwright/test"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
       "matchManagers": ["github-actions"],
       "minimumReleaseAge": "7 days"
     }
