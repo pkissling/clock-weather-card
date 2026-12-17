@@ -322,6 +322,25 @@ test.describe('sections.header.rows', () => {
         .toContain(`Config option "sections.header.rows[0].segments[0].unit_attribute" has invalid value "missing", expected an attribute of "${entityId}"`)
     })
 
+    test(`rejects a ${type} segment unit_attribute that holds a reading instead of a unit`, async ({ setupCard, cardErrorMessage }) => {
+      const [reading, example] = type === 'weather' ? ['humidity', 'temperature_unit'] : ['reading', 'unit_of_measurement']
+      await setupCard({
+        entities: { 'sensor.demo': { state: '42', attributes: { reading: 7 } } },
+        cardConfig: `
+        sections:
+          header:
+            rows:
+              - segments:
+                  - type: ${type}
+                    ${extra}
+                    unit_attribute: ${reading}
+      `,
+      })
+
+      await cardErrorMessage()
+        .toContain(`Config option "sections.header.rows[0].segments[0].unit_attribute" has invalid value "${reading}", expected an attribute of "${entityId}" that holds a unit, e.g. "${example}"`)
+    })
+
     test(`accepts a ${type} segment unit_attribute that is missing while the entity is unavailable`, async ({ setupCard, clockWeatherCard }) => {
       await setupCard({
         weather: { state: 'unavailable' },

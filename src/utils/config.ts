@@ -175,8 +175,13 @@ function validateConfig(config: ClockWeatherCardConfig, hass: HomeAssistant): vo
         if ('unit_attribute' in segment) {
           if (typeof segment.unit_attribute !== 'string') throw invalidConfigValue(`${path}.unit_attribute`, String(segment.unit_attribute), 'a string')
           const entityId = segment.type === 'weather' ? config.entity : segment.entity_id
-          if (isAvailable(entityId) && hassService.getEntityAttribute(hass, entityId, segment.unit_attribute) === undefined) {
+          const unit = isAvailable(entityId) ? hassService.getEntityAttribute(hass, entityId, segment.unit_attribute) : null
+          if (unit === undefined) {
             throw invalidConfigValue(`${path}.unit_attribute`, segment.unit_attribute, `an attribute of "${entityId}"`)
+          }
+          // An attribute holding a reading, e.g. the temperature itself, is no unit: the segment would show the value without one.
+          if (unit !== null && typeof unit !== 'string') {
+            throw invalidConfigValue(`${path}.unit_attribute`, segment.unit_attribute, `an attribute of "${entityId}" that holds a unit, e.g. "${segment.type === 'weather' ? 'temperature_unit' : 'unit_of_measurement'}"`)
           }
         }
       }
