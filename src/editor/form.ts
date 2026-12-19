@@ -115,14 +115,15 @@ export function renderForm(ctx: FormContext, fields: EditorField[], value: Data,
 }
 
 // Merges changes into the object at path, dropping undefined/null keys (CustomEvent turns an undefined detail into null) and any object left empty.
-export function setIn(obj: Data, path: string[], changes: Data): Data {
+export function setIn<T extends object>(obj: T, path: string[], changes: Data): T {
   const [head, ...rest] = path
-  const target = head === undefined ? { ...obj, ...changes } : { ...obj, [head]: setIn((obj[head] as Data | undefined) ?? {}, rest, changes) }
+  const source = obj as Data
+  const target: Data = head === undefined ? { ...source, ...changes } : { ...source, [head]: setIn((source[head] as Data | undefined) ?? {}, rest, changes) }
   for (const [k, v] of Object.entries(target)) {
     const emptyObject = typeof v === 'object' && v !== null && !Array.isArray(v) && !Object.keys(v).length
     if (v === undefined || v === null || (k === head && emptyObject)) delete target[k]
   }
-  return target
+  return target as T
 }
 
 export const fireEvent = (el: HTMLElement, type: string, detail: unknown): void => {

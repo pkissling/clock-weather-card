@@ -7,7 +7,7 @@ import { property, state } from 'lit/decorators.js'
 
 import { controlStyles, iconButton, textButton } from '@/editor/controls'
 import { ROW_FIELDS, SEGMENT_FIELDS, SEGMENT_ICONS } from '@/editor/fields'
-import { attributeLabel, type Data, editorT, fireEvent, isFormField, renderForm, renderSlider } from '@/editor/form'
+import { attributeLabel, type Data, editorT, fireEvent, isFormField, renderForm, renderSlider, setIn } from '@/editor/form'
 import type { BadgeSegmentConfig, ClockWeatherCardConfig, IconSegmentConfig, RowConfig, SegmentConfig } from '@/types'
 import { SEGMENT_TYPES } from '@/types'
 import { DEFAULT_ROWS } from '@/utils/config'
@@ -102,7 +102,7 @@ export class ClockWeatherCardRowsEditor extends LitElement {
 
   private _renderRowSettings(row: RowConfig, index: number): (TemplateResult | typeof nothing)[] {
     const ctx = { hass: this.hass, config: this.config }
-    const onChange = (changes: Data): void => this._updateRow(index, { ...row, ...changes } as RowConfig)
+    const onChange = (changes: Data): void => this._updateRow(index, setIn(row, [], changes))
     return ROW_FIELDS.filter(f => f.control !== 'segments')
       .map(f => isFormField(f) ? renderForm(ctx, [f], row as unknown as Data, {}, onChange) : renderSlider(ctx, f, row as unknown as Data, {}, onChange))
   }
@@ -174,7 +174,7 @@ export class ClockWeatherCardRowsEditor extends LitElement {
     SEGMENT_FIELDS[segment.type],
           segment as unknown as Data,
           {},
-          changes => setSegments(row.segments.map((s, i) => i === index ? { ...s, ...changes } as SegmentConfig : s)),
+          changes => setSegments(row.segments.map((s, i) => i === index ? setIn(s, [], changes) : s)),
   )}
         ${segment.type === 'badge' ? this._renderBadgeColors(segment, next => setSegments(row.segments.map((s, i) => i === index ? next : s))) : nothing}
       </div>
