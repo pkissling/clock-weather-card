@@ -459,7 +459,9 @@ test.describe('GUI editor', () => {
     await setupCard()
     const editor = await openEditor(page)
 
-    await expect(editor.getByText('Tap action'))
+    // HA dev also renders the label in a hidden span of the dropdown trigger.
+    await expect(editor.getByText('Tap action')
+      .filter({ visible: true }))
       .toBeVisible()
     await editor.getByText('Forecast list')
       .click()
