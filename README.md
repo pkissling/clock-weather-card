@@ -55,7 +55,7 @@ type: custom:clock-weather-card
 entity: weather.home
 ```
 
-The animation at the top of this page shows this configuration with `fill` icons, the weather animation and a lighter precipitation color for its green theme:
+The animation at the top of this page shows this configuration with `fill` icons, the background weather animation and a lighter precipitation color for its green theme:
 
 <!-- preview: hero
 theme: { repo: basnijholt/lovelace-ios-themes, version: v3.0.3, name: ios-dark-mode-dark-green }
