@@ -10,15 +10,9 @@
       "automerge": true
     },
     {
-      "description": "The Playwright image must match @playwright/test, so majors land together too",
+      "description": "The Playwright image must match @playwright/test, so every update lands in one PR of its own",
       "matchPackageNames": ["mcr.microsoft.com/playwright", "@playwright/test"],
-      "matchUpdateTypes": ["major"],
       "groupName": "playwright"
-    },
-    {
-      "description": "@playwright/test is pinned to the image version; wait for both so neither lands alone before the other is published",
-      "matchPackageNames": ["mcr.microsoft.com/playwright", "@playwright/test"],
-      "minimumReleaseAge": "3 days"
     },
     {
       "matchManagers": ["github-actions"],

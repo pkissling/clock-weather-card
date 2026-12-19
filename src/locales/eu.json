@@ -1,0 +1,26 @@
+{
+  "weather": {
+    "clear-night": "Oskarbi",
+    "cloudy": "Hodeitsu",
+    "fog": "Lainoa",
+    "hail": "Txingorra",
+    "lightning": "Tximistak",
+    "lightning-rainy": "Tximistak eta euria",
+    "partlycloudy": "Hodeitsu samar",
+    "pouring": "Euri-jasa",
+    "rainy": "Euritsu",
+    "snowy": "Elurra",
+    "snowy-rainy": "Elurbustia",
+    "sunny": "Eguzkitsu",
+    "windy": "Haizetsu",
+    "windy-variant": "Haize bortitza",
+    "windy-exceptional": "Muturreko haizea",
+    "exceptional": "Ezohikoa"
+  },
+  "misc": {
+    "now": "Orain",
+    "today": "Gaur",
+    "sunrise": "Egunsentia",
+    "sunset": "Ilunabarra"
+  }
+}
