@@ -47,7 +47,7 @@ export class ClockWeatherCardEditor extends LitElement {
   }
 
   private _update(path: string[], changes: Data): void {
-    this._config = setIn(this._config!, path, changes) as ClockWeatherCardConfig
+    this._config = setIn(this._config!, path, changes)
     fireEvent(this, 'config-changed', { config: this._config })
   }
 

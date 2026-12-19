@@ -431,7 +431,7 @@ test.describe('GUI editor', () => {
       .toEqual({ entity: 'weather.mock_weather', sections: { forecast_strip: { attribute: 'humidity' } } })
   })
 
-  test('hides the unit of a weather segment', async ({ page, setupCard }) => {
+  test('hides the unit of a weather segment', async ({ page, setupCard, cardErrorMessage }) => {
     await setupCard()
     const editor = await openEditor(page)
 
@@ -449,6 +449,8 @@ test.describe('GUI editor', () => {
       .click()
     await expect(panel.getByLabel('Unit attribute'))
       .toHaveCount(0)
+    await cardErrorMessage()
+      .toBeNull()
 
     const config = await saveEditor(page)
     expect((config.sections as { header: { rows: { segments: unknown[] }[] } }).header.rows[0].segments[1])
