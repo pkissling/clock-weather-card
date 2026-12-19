@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.2.1](https://github.com/pkissling/clock-weather-card/compare/v3.2.0...v3.2.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **editor:** drop a cleared segment option instead of keeping it as undefined ([#956](https://github.com/pkissling/clock-weather-card/issues/956)) ([25c68dd](https://github.com/pkissling/clock-weather-card/commit/25c68dd8cb16a953f7b6ee8ca8af34b04d701229))
+* **editor:** label weather_animation as "Background weather animation" ([#957](https://github.com/pkissling/clock-weather-card/issues/957)) ([88ff66b](https://github.com/pkissling/clock-weather-card/commit/88ff66bac17d291566b9ab4b95c68d3d95d313aa))
+* **header:** reject a unit_attribute that holds a reading instead of a unit ([#951](https://github.com/pkissling/clock-weather-card/issues/951)) ([0e0915e](https://github.com/pkissling/clock-weather-card/commit/0e0915eb59fc3f553287be014c69f8a431dd535a))
+* **i18n:** add Basque translation ([6ec0376](https://github.com/pkissling/clock-weather-card/commit/6ec037613f3b946d0e27c0530b3872c92f8039e0))
+
 ## [3.2.0](https://github.com/pkissling/clock-weather-card/compare/v3.1.0...v3.2.0) (2026-11-29)
 
 
