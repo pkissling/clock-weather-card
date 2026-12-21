@@ -87,9 +87,9 @@ abstract class AbstractForecastSection extends AbstractClockWeatherCardComponent
     const timed = this.forecasts.map(forecast => ({
       forecast: Object.fromEntries(Object.entries(forecast)
         .map(([key, value]) => [key, typeof value === 'number' && (key === 'templow' || hassService.isWeatherTemperatureAttribute(key)) ? convert(value) : value])) as unknown as WeatherForecast,
-      at: DateTime.fromISO(forecast.datetime)
-        .setLocale(locale)
-        .setZone(timeZone),
+      // Some providers send datetimes without an offset; they mean the configured zone's local time.
+      at: DateTime.fromISO(forecast.datetime, { zone: timeZone })
+        .setLocale(locale),
     }))
     const warnIfNoRows = (rowCount: number): void => {
       if (rowCount > 0 || timed.length === 0) return
@@ -197,7 +197,7 @@ abstract class AbstractForecastSection extends AbstractClockWeatherCardComponent
 
   private _toSectionForecasts(received: WeatherForecast[], sourceType: ForecastType, forecastType: SectionForecastType, timeZone: string): WeatherForecast[] {
     if (sourceType === forecastType) return received
-    if (sourceType === 'twice_daily') return mergeTwiceDaily(received)
+    if (sourceType === 'twice_daily') return mergeTwiceDaily(received, timeZone)
     return mergeHourly(received, timeZone)
   }
 
