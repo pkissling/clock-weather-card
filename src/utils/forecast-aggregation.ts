@@ -45,11 +45,11 @@ const aggregateDaily = (forecasts: AggregatableForecast[], dayOf: (datetime: str
   })
 }
 
-/** Merges each day/night pair of a twice-daily forecast into one daily entry. */
-export const mergeTwiceDaily = (forecasts: AggregatableForecast[]): WeatherForecast[] =>
+/** Merges each day/night pair of a twice-daily forecast into one daily entry. Datetimes without an offset are read in `timeZone`. */
+export const mergeTwiceDaily = (forecasts: AggregatableForecast[], timeZone: string): WeatherForecast[] =>
   // The provider's own offset decides the date, so a night period stays with the day it starts on.
   // Noon keeps that date when shown in any zone within 12h of the provider's, unlike midnight.
-  aggregateDaily(forecasts, datetime => DateTime.fromISO(datetime, { setZone: true })
+  aggregateDaily(forecasts, datetime => DateTime.fromISO(datetime, { zone: timeZone, setZone: true })
     .set({ hour: 12, minute: 0, second: 0, millisecond: 0 }))
 
 /** Merges the hours of each day in `timeZone` into one daily entry. */

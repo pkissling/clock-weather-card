@@ -255,6 +255,49 @@ test.describe('forecast_list section', () => {
     })
   }
 
+  // The browser runs in Europe/Berlin (playwright.config.ts), where midnight is still the previous day in New York.
+  test('keeps days without a UTC offset on their date when the browser is in another time zone', async ({ setupCard, clockWeatherCard }) => {
+    await setupCard({
+      timeZone: 'America/New_York',
+      weather: {
+        temperature: 9,
+        forecast_daily: [
+          { datetime: '2025-09-14T00:00:00', condition: 'sunny', templow: 5, temperature: 14 },
+          { datetime: '2025-09-15T00:00:00', condition: 'cloudy', templow: 4, temperature: 12 },
+        ],
+      },
+    })
+
+    const items = clockWeatherCard.locator('clock-weather-card-forecast-list-item')
+    await expect(items.locator('.label'))
+      .toHaveText(['Sun', 'Mon'])
+    await expect(items.locator('.temperature-high'))
+      .toHaveText(['14°C', '12°C'])
+  })
+
+  // Noon in Europe/Berlin is already the next day in Kiritimati (UTC+14).
+  test('keeps merged twice-daily days without a UTC offset on their date when the browser is in another time zone', async ({ setupCard, clockWeatherCard }) => {
+    await setupCard({
+      timeZone: 'Pacific/Kiritimati',
+      weather: {
+        temperature: 15,
+        supportedFeatures: [WeatherEntityFeature.FORECAST_HOURLY, WeatherEntityFeature.FORECAST_TWICE_DAILY],
+        forecast_twice_daily: [
+          { datetime: '2025-09-14T06:00:00', is_daytime: true, condition: 'sunny', temperature: 20 },
+          { datetime: '2025-09-14T18:00:00', is_daytime: false, condition: 'clear-night', temperature: 10 },
+          { datetime: '2025-09-15T06:00:00', is_daytime: true, condition: 'rainy', temperature: 18 },
+          { datetime: '2025-09-15T18:00:00', is_daytime: false, condition: 'cloudy', temperature: 8 },
+        ],
+      },
+    })
+
+    const items = clockWeatherCard.locator('clock-weather-card-forecast-list-item')
+    await expect(items.locator('.label'))
+      .toHaveText(['Sun', 'Mon'])
+    await expect(items.locator('.temperature-high'))
+      .toHaveText(['20°C', '18°C'])
+  })
+
   test('aggregates an hourly forecast into days of the configured time zone when the entity only advertises FORECAST_HOURLY', async ({ setupCard, clockWeatherCard }) => {
     await setupCard({
       weather: {

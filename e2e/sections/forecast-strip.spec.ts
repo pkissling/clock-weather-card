@@ -121,6 +121,27 @@ test.describe('forecast_strip section', () => {
       .toBe(true)
   })
 
+  test('labels hours without a UTC offset with their own time when the browser is in another time zone', async ({ setupCard, clockWeatherCard }) => {
+    // 17:07 in Tokyo, while the browser runs in Europe/Berlin (playwright.config.ts).
+    await setupCard({
+      date: new Date('2025-09-14T08:07:00+00:00'),
+      timeZone: 'Asia/Tokyo',
+      weather: {
+        forecast_hourly: [
+          { datetime: '2025-09-14T17:00:00', condition: 'sunny', temperature: 15 },
+          { datetime: '2025-09-14T18:00:00', condition: 'cloudy', temperature: 14 },
+          { datetime: '2025-09-14T19:00:00', condition: 'cloudy', temperature: 13 },
+        ],
+      },
+    })
+
+    const items = clockWeatherCard.locator('clock-weather-card-forecast-strip-item')
+    await expect(items.locator('.time'))
+      .toHaveText(['Now', '18:00', '19:00'])
+    await expect(items.locator('.label'))
+      .toHaveText(['15°C', '14°C', '13°C'])
+  })
+
   test('widens columns for attribute values up to a cap, truncating longer ones', async ({ setupCard, clockWeatherCard }) => {
     const config = (unit: string): string => `
       sections:

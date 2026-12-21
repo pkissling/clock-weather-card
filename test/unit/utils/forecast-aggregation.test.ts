@@ -7,7 +7,7 @@ describe('mergeTwiceDaily', () => {
     expect(mergeTwiceDaily([
       { datetime: '2025-09-14T06:00:00-04:00', is_daytime: true, condition: 'sunny', temperature: 20, precipitation_probability: 10 },
       { datetime: '2025-09-14T18:00:00-04:00', is_daytime: false, condition: 'rainy', temperature: 10, precipitation_probability: 60 },
-    ]))
+    ], 'Europe/Berlin'))
       .toEqual([
         { datetime: '2025-09-14T12:00:00.000-04:00', condition: 'sunny', temperature: 20, templow: 10, precipitation_probability: 60 },
       ])
@@ -17,7 +17,7 @@ describe('mergeTwiceDaily', () => {
     expect(mergeTwiceDaily([
       { datetime: '2025-09-14T18:00:00-04:00', is_daytime: false, condition: 'clear-night', temperature: 10 },
       { datetime: '2025-09-15T06:00:00-04:00', is_daytime: true, condition: 'sunny', temperature: 20 },
-    ]))
+    ], 'Europe/Berlin'))
       .toEqual([
         { datetime: '2025-09-14T12:00:00.000-04:00', condition: 'clear-night', temperature: 10, templow: undefined, precipitation_probability: undefined },
         { datetime: '2025-09-15T12:00:00.000-04:00', condition: 'sunny', temperature: 20, templow: undefined, precipitation_probability: undefined },
@@ -28,10 +28,19 @@ describe('mergeTwiceDaily', () => {
     expect(mergeTwiceDaily([
       { datetime: '2025-09-14T06:00:00-04:00', is_daytime: true, condition: null, temperature: 20, humidity: 40 } as never,
       { datetime: '2025-09-14T18:00:00-04:00', is_daytime: false, condition: 'cloudy', temperature: 10, humidity: 80, wind_speed: 5 } as never,
-    ]))
+    ], 'Europe/Berlin'))
       .toEqual([
         { datetime: '2025-09-14T12:00:00.000-04:00', condition: 'cloudy', temperature: 20, templow: 10, humidity: 40, wind_speed: 5, precipitation_probability: undefined },
       ])
+  })
+
+  it('uses the given time zone for datetimes without an offset', () => {
+    expect(mergeTwiceDaily([
+      { datetime: '2025-09-14T06:00:00', is_daytime: true, condition: 'sunny', temperature: 20 },
+      { datetime: '2025-09-14T18:00:00', is_daytime: false, condition: 'rainy', temperature: 10 },
+    ], 'Pacific/Kiritimati')
+      .map(f => f.datetime))
+      .toEqual(['2025-09-14T12:00:00.000+14:00'])
   })
 })
 
