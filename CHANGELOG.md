@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.2](https://github.com/pkissling/clock-weather-card/compare/v3.2.1...v3.2.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **forecast:** read forecast datetimes without an offset in the configured time zone ([f982149](https://github.com/pkissling/clock-weather-card/commit/f982149a2abc0b1f053256101e27e30ac356d1cc)), refs [#958](https://github.com/pkissling/clock-weather-card/issues/958)
+
 ## [3.2.1](https://github.com/pkissling/clock-weather-card/compare/v3.2.0...v3.2.1) (2026-12-19)
 
 
