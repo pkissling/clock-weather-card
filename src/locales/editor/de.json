@@ -40,6 +40,7 @@
     "attribute_color": "Attributfarbe",
     "row_height": "Zeilenhöhe",
     "bar_thickness": "Balkenstärke",
+    "show_winds": "Wind anzeigen",
     "hide_current_temp_indicator": "Punkt der aktuellen Temperatur ausblenden",
     "gradient": "Farbverlauf",
     "font_size": "Schriftgröße",

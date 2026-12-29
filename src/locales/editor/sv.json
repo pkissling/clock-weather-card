@@ -40,6 +40,7 @@
     "attribute_color": "Attributfärg",
     "row_height": "Radhöjd",
     "bar_thickness": "Stapeltjocklek",
+    "show_winds": "Visa vind",
     "hide_current_temp_indicator": "Dölj punkt för aktuell temperatur",
     "gradient": "Färggradient",
     "font_size": "Teckenstorlek",

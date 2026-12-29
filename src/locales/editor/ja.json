@@ -40,6 +40,7 @@
     "attribute_color": "属性の色",
     "row_height": "行の高さ",
     "bar_thickness": "バーの太さ",
+    "show_winds": "風を表示",
     "hide_current_temp_indicator": "現在の温度の点を非表示",
     "gradient": "カラーグラデーション",
     "font_size": "フォントサイズ",

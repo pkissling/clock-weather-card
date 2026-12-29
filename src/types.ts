@@ -152,6 +152,7 @@ export interface ClockWeatherCardConfig extends LovelaceCardConfig {
       bar_thickness?: string
       font_size?: string
       hide_current_temp_indicator?: boolean
+      show_winds?: boolean
       animated_icons?: boolean
       round_temperatures?: boolean
       time_pattern?: string
@@ -233,6 +234,7 @@ export interface ForecastListItem {
   weatherIconType: WeatherIconType
   lowLabel: string | null
   highLabel: string | null
+  windLabel?: string | null
   barLowPercent: number
   barHighPercent: number
   gradientStops: GradientStop[]

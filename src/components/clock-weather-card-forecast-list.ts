@@ -2,7 +2,7 @@ import '@/components/clock-weather-card-forecast-list-item'
 import '@/components/clock-weather-card-divider'
 
 import type { TemplateResult } from 'lit'
-import { html } from 'lit'
+import { html, nothing } from 'lit'
 
 import AbstractForecastSection, { type ForecastRow } from '@/components/abstract-forecast-section'
 import hassService from '@/service/hass-service'
@@ -39,20 +39,21 @@ class ClockWeatherCardForecastList extends AbstractForecastSection {
   protected renderSkeleton(): TemplateResult {
     return html`
       <clock-weather-card-divider></clock-weather-card-divider>
-      <div class="rows" aria-busy="true" style=${this._rowsStyle()}>
+      <div class="rows" ?data-show-winds=${this.config.forecast_list.show_winds} aria-busy="true" style=${this._rowsStyle()}>
         ${Array.from({ length: this.config.forecast_list.count }, () => html`
           <span class="skeleton skeleton--label"></span>
           <span class="skeleton skeleton--icon"></span>
           <span class="skeleton skeleton--temperature"></span>
           <span class="skeleton skeleton--bar"></span>
           <span class="skeleton skeleton--temperature"></span>
+          ${this.config.forecast_list.show_winds ? html`<span class="skeleton skeleton--wind"></span>` : nothing}
         `)}
       </div>
     `
   }
 
   protected renderForecast(entityId: string, forecastType: SectionForecastType): TemplateResult {
-    const { gradient, animated_icons, weather_icon_type, attribute } = this.config.forecast_list
+    const { gradient, animated_icons, weather_icon_type, attribute, show_winds } = this.config.forecast_list
     const bars = attribute === 'temperature'
       ? this._temperatureBars(entityId, forecastType)
       : this._attributeBars(attribute)
@@ -68,7 +69,7 @@ class ClockWeatherCardForecastList extends AbstractForecastSection {
 
     return html`
       <clock-weather-card-divider></clock-weather-card-divider>
-      <div class="rows" style=${this._rowsStyle()}>
+      <div class="rows" ?data-show-winds=${show_winds} style=${this._rowsStyle()}>
         ${bars.map(({ row, lowLabel, highLabel, span, current }) => {
     const item: ForecastListItem = {
       label: row.label,
@@ -78,6 +79,7 @@ class ClockWeatherCardForecastList extends AbstractForecastSection {
       weatherIconType: weather_icon_type,
       lowLabel,
       highLabel,
+      windLabel: show_winds ? this._windLabel(row) : null,
       barLowPercent: span ? percentFor(span.from) : 0,
       barHighPercent: span ? percentFor(span.to) : 0,
       gradientStops: span ? gradientStopsForRange(stops, span.from, span.to) : [],
@@ -88,6 +90,14 @@ class ClockWeatherCardForecastList extends AbstractForecastSection {
   })}
       </div>
     `
+  }
+
+  private _windLabel(row: ForecastRow): string {
+    const rounded = (attribute: string): string => {
+      const value = forecastAttributeValue(row.forecast, attribute)
+      return value === null ? MISSING_VALUE : formatNumber(Math.round(value), this.config, 0)
+    }
+    return `${rounded('wind_speed')} / ${rounded('wind_gust_speed')}`
   }
 
   private _rowsStyle(): string {

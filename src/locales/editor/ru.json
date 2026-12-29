@@ -40,6 +40,7 @@
     "attribute_color": "Цвет атрибута",
     "row_height": "Высота строки",
     "bar_thickness": "Толщина полосы",
+    "show_winds": "Показывать ветер",
     "hide_current_temp_indicator": "Скрыть точку текущей температуры",
     "gradient": "Цветовой градиент",
     "font_size": "Размер шрифта",

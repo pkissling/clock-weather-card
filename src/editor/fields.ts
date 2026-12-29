@@ -139,6 +139,7 @@ export const SECTION_FIELDS: Record<SectionKey, EditorField[]> = {
     forecastFontSize,
     { name: 'row_height', ...slider(16, 80, 2, 'px') },
     { name: 'bar_thickness', ...slider(5, 100, 5, '%') },
+    { name: 'show_winds', selector: bool },
     { name: 'animated_icons', selector: bool },
     { name: 'gradient', control: 'gradient', advanced: true },
     { name: 'attribute_unit', selector: unitSelector, allowEmpty: true, advanced: true },

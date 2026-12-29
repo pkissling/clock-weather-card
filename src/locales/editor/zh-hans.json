@@ -40,6 +40,7 @@
     "attribute_color": "属性颜色",
     "row_height": "行高",
     "bar_thickness": "条形粗细",
+    "show_winds": "显示风速",
     "hide_current_temp_indicator": "隐藏当前温度圆点",
     "gradient": "颜色渐变",
     "font_size": "字体大小",

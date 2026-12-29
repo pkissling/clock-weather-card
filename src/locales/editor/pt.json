@@ -40,6 +40,7 @@
     "attribute_color": "Cor do atributo",
     "row_height": "Altura da linha",
     "bar_thickness": "Espessura da barra",
+    "show_winds": "Mostrar vento",
     "hide_current_temp_indicator": "Ocultar ponto da temperatura atual",
     "gradient": "Gradiente de cores",
     "font_size": "Tamanho do tipo de letra",
