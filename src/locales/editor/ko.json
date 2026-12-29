@@ -38,6 +38,7 @@
     "attribute_icon": "속성 아이콘",
     "attribute_unit": "속성 단위",
     "attribute_color": "속성 색상",
+    "secondary_attribute": "보조 속성",
     "row_height": "행 높이",
     "bar_thickness": "막대 두께",
     "hide_current_temp_indicator": "현재 온도 점 숨기기",

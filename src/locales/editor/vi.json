@@ -38,6 +38,7 @@
     "attribute_icon": "Biểu tượng thuộc tính",
     "attribute_unit": "Đơn vị thuộc tính",
     "attribute_color": "Màu thuộc tính",
+    "secondary_attribute": "Thuộc tính phụ",
     "row_height": "Chiều cao hàng",
     "bar_thickness": "Độ dày thanh",
     "hide_current_temp_indicator": "Ẩn chấm nhiệt độ hiện tại",

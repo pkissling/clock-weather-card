@@ -38,6 +38,7 @@
     "attribute_icon": "Atributo piktograma",
     "attribute_unit": "Atributo vienetas",
     "attribute_color": "Atributo spalva",
+    "secondary_attribute": "Antrinis atributas",
     "row_height": "Eilutės aukštis",
     "bar_thickness": "Juostos storis",
     "hide_current_temp_indicator": "Slėpti dabartinės temperatūros tašką",

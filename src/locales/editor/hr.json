@@ -38,6 +38,7 @@
     "attribute_icon": "Ikona atributa",
     "attribute_unit": "Jedinica atributa",
     "attribute_color": "Boja atributa",
+    "secondary_attribute": "Sekundarni atribut",
     "row_height": "Visina retka",
     "bar_thickness": "Debljina trake",
     "hide_current_temp_indicator": "Sakrij točku trenutne temperature",

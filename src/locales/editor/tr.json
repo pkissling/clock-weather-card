@@ -38,6 +38,7 @@
     "attribute_icon": "Öznitelik simgesi",
     "attribute_unit": "Öznitelik birimi",
     "attribute_color": "Öznitelik rengi",
+    "secondary_attribute": "İkincil özellik",
     "row_height": "Satır yüksekliği",
     "bar_thickness": "Çubuk kalınlığı",
     "hide_current_temp_indicator": "Güncel sıcaklık noktasını gizle",

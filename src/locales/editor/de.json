@@ -38,6 +38,7 @@
     "attribute_icon": "Attributsymbol",
     "attribute_unit": "Attributeinheit",
     "attribute_color": "Attributfarbe",
+    "secondary_attribute": "Sekundäres Attribut",
     "row_height": "Zeilenhöhe",
     "bar_thickness": "Balkenstärke",
     "hide_current_temp_indicator": "Punkt der aktuellen Temperatur ausblenden",
