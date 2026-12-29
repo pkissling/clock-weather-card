@@ -286,6 +286,15 @@ export default css`
     line-height: 1;
   }
 
+  clock-weather-card-forecast-list .rows--clickable {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  clock-weather-card-forecast-list .rows--has-secondary {
+    grid-template-columns: max-content var(--_icon-size) max-content 1fr max-content max-content;
+  }
+
   /* --cwc-list-icon-size is a max() set by font_size. */
   @supports (width: max(1px, 2px)) {
     clock-weather-card-forecast-list .rows {
@@ -325,7 +334,8 @@ export default css`
   }
 
   clock-weather-card-forecast-list-item .temperature-low,
-  clock-weather-card-forecast-list-item .temperature-high {
+  clock-weather-card-forecast-list-item .temperature-high,
+  clock-weather-card-forecast-list-item .secondary-attribute {
     font-variant-numeric: tabular-nums;
     line-height: 1;
   }
@@ -336,6 +346,11 @@ export default css`
 
   clock-weather-card-forecast-list-item .temperature-high {
     text-align: start;
+  }
+
+  clock-weather-card-forecast-list-item .secondary-attribute {
+    text-align: end;
+    opacity: 0.85;
   }
 
   clock-weather-card-forecast-list-item .bar-track {
@@ -451,6 +466,11 @@ export default css`
   clock-weather-card-forecast-list .skeleton--bar {
     height: var(--cwc-list-bar-thickness);
     min-height: 8px;
+  }
+
+  clock-weather-card-forecast-list .skeleton--secondary {
+    width: 2.2em;
+    height: 1em;
   }
 
 `
