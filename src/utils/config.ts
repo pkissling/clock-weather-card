@@ -138,6 +138,7 @@ function validateConfig(config: ClockWeatherCardConfig, hass: HomeAssistant): vo
   assertNonEmptyString('sections.forecast_strip.attribute_icon', strip?.attribute_icon)
   assertNonEmptyString('sections.forecast_strip.attribute_color', strip?.attribute_color)
   assertNonEmptyString('sections.forecast_list.attribute', list?.attribute)
+  assertNonEmptyString('sections.forecast_list.secondary_attribute', list?.secondary_attribute)
   assertString('sections.forecast_strip.attribute_unit', strip?.attribute_unit)
   assertString('sections.forecast_list.attribute_unit', list?.attribute_unit)
   header?.rows?.forEach((row, i) => {
@@ -265,6 +266,6 @@ export function resolveConfig(config: ClockWeatherCardConfig, hass: HomeAssistan
       ...strip,
       attributeRequired: strip.attribute !== undefined && strip.hide_attribute !== true,
     },
-    forecast_list: { ...D.forecast_list, ...inherited, weather_entity: config.entity, attribute_unit: null, font_size: null, gradient: DEFAULT_GRADIENT, ...list },
+    forecast_list: { ...D.forecast_list, ...inherited, weather_entity: config.entity, attribute_unit: null, secondary_attribute: null, font_size: null, gradient: DEFAULT_GRADIENT, ...list },
   }
 }

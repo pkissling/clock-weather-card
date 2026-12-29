@@ -38,6 +38,7 @@
     "attribute_icon": "Ikona atribútu",
     "attribute_unit": "Jednotka atribútu",
     "attribute_color": "Farba atribútu",
+    "secondary_attribute": "Sekundárny atribút",
     "row_height": "Výška riadka",
     "bar_thickness": "Hrúbka pruhu",
     "hide_current_temp_indicator": "Skryť bod aktuálnej teploty",

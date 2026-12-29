@@ -90,6 +90,7 @@ describe('resolveConfig', () => {
           weather_icon_type: 'line',
           attribute: 'temperature',
           attribute_unit: null,
+          secondary_attribute: null,
           font_size: null,
           gradient: DEFAULT_GRADIENT,
         },

@@ -38,6 +38,7 @@
     "attribute_icon": "Eicon priodwedd",
     "attribute_unit": "Uned priodwedd",
     "attribute_color": "Lliw priodwedd",
+    "secondary_attribute": "Priodwedd eilradd",
     "row_height": "Uchder rhes",
     "bar_thickness": "Trwch bar",
     "hide_current_temp_indicator": "Cuddio dot y tymheredd presennol",

@@ -38,6 +38,7 @@
     "attribute_icon": "Attribuutin kuvake",
     "attribute_unit": "Attribuutin yksikkö",
     "attribute_color": "Attribuutin väri",
+    "secondary_attribute": "Toissijainen ominaisuus",
     "row_height": "Rivin korkeus",
     "bar_thickness": "Palkin paksuus",
     "hide_current_temp_indicator": "Piilota nykyisen lämpötilan piste",

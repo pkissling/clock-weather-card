@@ -38,6 +38,7 @@
     "attribute_icon": "أيقونة السمة",
     "attribute_unit": "وحدة السمة",
     "attribute_color": "لون السمة",
+    "secondary_attribute": "السمة الثانوية",
     "row_height": "ارتفاع الصف",
     "bar_thickness": "سماكة الشريط",
     "hide_current_temp_indicator": "إخفاء نقطة درجة الحرارة الحالية",

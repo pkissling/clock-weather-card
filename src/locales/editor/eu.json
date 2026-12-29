@@ -38,6 +38,7 @@
     "attribute_icon": "Atributuaren ikonoa",
     "attribute_unit": "Atributuaren unitatea",
     "attribute_color": "Atributuaren kolorea",
+    "secondary_attribute": "Bigarren atributua",
     "row_height": "Errenkadaren altuera",
     "bar_thickness": "Barraren lodiera",
     "hide_current_temp_indicator": "Ezkutatu uneko tenperaturaren puntua",

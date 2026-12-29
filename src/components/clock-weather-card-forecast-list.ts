@@ -2,7 +2,8 @@ import '@/components/clock-weather-card-forecast-list-item'
 import '@/components/clock-weather-card-divider'
 
 import type { TemplateResult } from 'lit'
-import { html } from 'lit'
+import { html, nothing } from 'lit'
+import { state } from 'lit/decorators.js'
 
 import AbstractForecastSection, { type ForecastRow } from '@/components/abstract-forecast-section'
 import hassService from '@/service/hass-service'
@@ -24,6 +25,8 @@ const toBarThicknessCss = (thickness: string): string => {
 
 @customElement('clock-weather-card-forecast-list')
 class ClockWeatherCardForecastList extends AbstractForecastSection {
+  @state() private _showSecondary = true
+
   protected resolveForecastType(): SectionForecastType {
     return this.config.forecast_list.forecast_type
   }
@@ -37,22 +40,24 @@ class ClockWeatherCardForecastList extends AbstractForecastSection {
   }
 
   protected renderSkeleton(): TemplateResult {
+    const { count, secondary_attribute } = this.config.forecast_list
     return html`
       <clock-weather-card-divider></clock-weather-card-divider>
-      <div class="rows" aria-busy="true" style=${this._rowsStyle()}>
-        ${Array.from({ length: this.config.forecast_list.count }, () => html`
+      <div class=${this._rowsClass()} aria-busy="true" style=${this._rowsStyle()}>
+        ${Array.from({ length: count }, () => html`
           <span class="skeleton skeleton--label"></span>
           <span class="skeleton skeleton--icon"></span>
           <span class="skeleton skeleton--temperature"></span>
           <span class="skeleton skeleton--bar"></span>
           <span class="skeleton skeleton--temperature"></span>
+          ${secondary_attribute && this._showSecondary ? html`<span class="skeleton skeleton--secondary"></span>` : nothing}
         `)}
       </div>
     `
   }
 
   protected renderForecast(entityId: string, forecastType: SectionForecastType): TemplateResult {
-    const { gradient, animated_icons, weather_icon_type, attribute } = this.config.forecast_list
+    const { gradient, animated_icons, weather_icon_type, attribute, secondary_attribute } = this.config.forecast_list
     const bars = attribute === 'temperature'
       ? this._temperatureBars(entityId, forecastType)
       : this._attributeBars(attribute)
@@ -66,10 +71,18 @@ class ClockWeatherCardForecastList extends AbstractForecastSection {
       ? 50
       : Math.max(0, Math.min(100, ((v - globalLow) / range) * 100))
 
+    const showSecondary = Boolean(secondary_attribute && this._showSecondary)
+    const secondaryUnit = showSecondary && secondary_attribute ? this.forecastAttributeUnit(secondary_attribute) : ''
+
     return html`
       <clock-weather-card-divider></clock-weather-card-divider>
-      <div class="rows" style=${this._rowsStyle()}>
+      <div class=${this._rowsClass()} style=${this._rowsStyle()} @click=${secondary_attribute ? this._toggleSecondary : nothing}>
         ${bars.map(({ row, lowLabel, highLabel, span, current }) => {
+    let secondaryLabel: string | null | undefined = undefined
+    if (showSecondary && secondary_attribute) {
+      const val = forecastAttributeValue(row.forecast, secondary_attribute)
+      secondaryLabel = val === null ? '' : formatWithUnit(formatNumber(val, this.config), secondaryUnit)
+    }
     const item: ForecastListItem = {
       label: row.label,
       condition: row.forecast.condition ?? '',
@@ -78,6 +91,7 @@ class ClockWeatherCardForecastList extends AbstractForecastSection {
       weatherIconType: weather_icon_type,
       lowLabel,
       highLabel,
+      secondaryLabel,
       barLowPercent: span ? percentFor(span.from) : 0,
       barHighPercent: span ? percentFor(span.to) : 0,
       gradientStops: span ? gradientStopsForRange(stops, span.from, span.to) : [],
@@ -88,6 +102,21 @@ class ClockWeatherCardForecastList extends AbstractForecastSection {
   })}
       </div>
     `
+  }
+
+  private _toggleSecondary = (e: Event): void => {
+    e.stopPropagation()
+    this._showSecondary = !this._showSecondary
+  }
+
+  private _rowsClass(): string {
+    const { secondary_attribute } = this.config.forecast_list
+    return [
+      'rows',
+      secondary_attribute ? 'rows--clickable' : '',
+      secondary_attribute && this._showSecondary ? 'rows--has-secondary' : '',
+    ].filter(Boolean)
+      .join(' ')
   }
 
   private _rowsStyle(): string {

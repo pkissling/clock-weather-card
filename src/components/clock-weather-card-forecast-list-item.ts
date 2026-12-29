@@ -15,7 +15,7 @@ class ClockWeatherCardForecastListItem extends AbstractClockWeatherCardComponent
   public render(): TemplateResult {
     const {
       label, condition, isNight, animatedIcon, weatherIconType,
-      lowLabel, highLabel,
+      lowLabel, highLabel, secondaryLabel,
       barLowPercent, barHighPercent, gradientStops,
       showCurrentIndicator, currentTempPercent,
     } = this.item
@@ -41,6 +41,7 @@ class ClockWeatherCardForecastListItem extends AbstractClockWeatherCardComponent
         ${showCurrentIndicator ? html`<div class="dot" style=${dotStyle}></div>` : nothing}
       </div>
       <span class="temperature-high">${highLabel ?? nothing}</span>
+      ${secondaryLabel !== undefined ? html`<span class="secondary-attribute">${secondaryLabel}</span>` : nothing}
     `
   }
 }
