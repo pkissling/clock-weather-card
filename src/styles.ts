@@ -286,6 +286,21 @@ export default css`
     line-height: 1;
   }
 
+  clock-weather-card-forecast-list .rows[data-show-winds] {
+    grid-template-columns: max-content var(--_icon-size) max-content minmax(0, 1fr) max-content max-content;
+  }
+
+  clock-weather-card-forecast-list-item .wind {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-align: end;
+  }
+
+  clock-weather-card-forecast-list .skeleton--wind {
+    width: 3.5em;
+    height: 1em;
+  }
+
   /* --cwc-list-icon-size is a max() set by font_size. */
   @supports (width: max(1px, 2px)) {
     clock-weather-card-forecast-list .rows {

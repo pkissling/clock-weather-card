@@ -40,6 +40,7 @@
     "attribute_color": "Atribuudi värv",
     "row_height": "Rea kõrgus",
     "bar_thickness": "Riba paksus",
+    "show_winds": "Näita tuult",
     "hide_current_temp_indicator": "Peida praeguse temperatuuri punkt",
     "gradient": "Värviüleminek",
     "font_size": "Fondi suurus",

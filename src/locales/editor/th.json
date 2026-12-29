@@ -40,6 +40,7 @@
     "attribute_color": "สีแอตทริบิวต์",
     "row_height": "ความสูงของแถว",
     "bar_thickness": "ความหนาของแถบ",
+    "show_winds": "แสดงลม",
     "hide_current_temp_indicator": "ซ่อนจุดอุณหภูมิปัจจุบัน",
     "gradient": "การไล่สี",
     "font_size": "ขนาดตัวอักษร",

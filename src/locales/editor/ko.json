@@ -40,6 +40,7 @@
     "attribute_color": "속성 색상",
     "row_height": "행 높이",
     "bar_thickness": "막대 두께",
+    "show_winds": "바람 표시",
     "hide_current_temp_indicator": "현재 온도 점 숨기기",
     "gradient": "색상 그라데이션",
     "font_size": "글꼴 크기",

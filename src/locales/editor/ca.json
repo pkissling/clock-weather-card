@@ -40,6 +40,7 @@
     "attribute_color": "Color de l'atribut",
     "row_height": "Alçada de fila",
     "bar_thickness": "Gruix de la barra",
+    "show_winds": "Mostra el vent",
     "hide_current_temp_indicator": "Amaga el punt de temperatura actual",
     "gradient": "Degradat de color",
     "font_size": "Mida de la lletra",

@@ -84,6 +84,7 @@ describe('resolveConfig', () => {
           row_height: '28px',
           bar_thickness: '60%',
           hide_current_temp_indicator: false,
+            show_winds: false,
           animated_icons: false,
           round_temperatures: true,
           time_pattern: 't',

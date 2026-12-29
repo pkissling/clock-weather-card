@@ -40,6 +40,7 @@
     "attribute_color": "Attributfarve",
     "row_height": "Rækkehøjde",
     "bar_thickness": "Bjælketykkelse",
+    "show_winds": "Vis vind",
     "hide_current_temp_indicator": "Skjul prik for aktuel temperatur",
     "gradient": "Farveforløb",
     "font_size": "Skriftstørrelse",

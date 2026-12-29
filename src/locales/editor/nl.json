@@ -40,6 +40,7 @@
     "attribute_color": "Attribuutkleur",
     "row_height": "Rijhoogte",
     "bar_thickness": "Balkdikte",
+    "show_winds": "Wind tonen",
     "hide_current_temp_indicator": "Punt huidige temperatuur verbergen",
     "gradient": "Kleurverloop",
     "font_size": "Lettergrootte",
